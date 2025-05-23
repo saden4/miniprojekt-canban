@@ -9,6 +9,26 @@ namespace Miniprojekt_Sparz.Data
 {
     public class Entry
     {
-        
+        public string ID { get; set; }
+        public string Name { get; set; }
+        public decimal Zielbetrag { get; set; }
+        public DateTime? Deadline { get; set; }
+        public string Beschreibung { get; set; } = string.Empty;
+
+
+        public Entry(string name, decimal zielbetrag, DateTime deadline)
+        {
+            this.Name = name;
+            this.Zielbetrag = zielbetrag;
+            this.Deadline = deadline;
+        }
+
+        public Entry(string name, decimal zielbetrag, DateTime deadline, int id)
+        {
+            this.ID = Guid.NewGuid().ToString();
+            this.Name = name;
+            this.Zielbetrag = zielbetrag;
+            this.Deadline = deadline;
+        }
     }
 }
