@@ -8,6 +8,15 @@ namespace Miniprojekt_Sparz.Data.Services
 {
     public interface IRepository
     {
+        bool Add(Entry entry);
+        bool Delete(Entry entry);
 
+        bool Update(Entry entry);
+
+        bool Save();
+
+        Entry? Find(string id);
+
+        List<Entry> GetAll();
     }
 }
