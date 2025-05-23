@@ -8,17 +8,10 @@ namespace Miniprojekt_Sparz.Models
 {
     public class Goal
     {
-        public string Title { get; set; }
+        public string Name { get; set; }
         public decimal TargetAmount { get; set; }
-        public decimal CurrentAmount { get; set; }
-        public DateTime Deadline { get; set; }
-
-        public decimal RemainingAmount => TargetAmount - CurrentAmount;
-        public double Progress => (double)(CurrentAmount / TargetAmount) * 100;
-
-        public void AddSavings(decimal amount)
-        {
-            CurrentAmount += amount;
-        }
+        public decimal CurrentAmount { get; private set; }
+        public DateTime? Deadline { get; set; }
+        public List<Transaction> Transactions { get; private set; } = new();
     }
 }
