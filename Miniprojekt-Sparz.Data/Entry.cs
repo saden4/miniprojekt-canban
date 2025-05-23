@@ -16,14 +16,15 @@ namespace Miniprojekt_Sparz.Data
         public string Beschreibung { get; set; } = string.Empty;
 
 
-        public Entry(string name, decimal zielbetrag, DateTime deadline)
+        public Entry(string name, decimal zielbetrag, DateTime deadline, string id)
         {
             this.Name = name;
             this.Zielbetrag = zielbetrag;
             this.Deadline = deadline;
+            this.ID = id;
         }
 
-        public Entry(string name, decimal zielbetrag, DateTime deadline, int id)
+        public Entry(string name, decimal zielbetrag, DateTime deadline)
         {
             this.ID = Guid.NewGuid().ToString();
             this.Name = name;
