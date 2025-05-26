@@ -12,17 +12,24 @@ using System.Threading.Tasks;
 
 namespace Miniprojekt_Sparz.ViewModels
 {
-    public partial class MainViewModel (IRepository repository): ObservableObject 
+    public partial class MainViewModel : ObservableObject 
     {
-        IRepository _repository = repository;
+        IRepository _repository;
         private bool _isLoaded = false;
 
+        public MainViewModel(IRepository repository)
+        {
+            _repository = repository;       
+        }
+
 
         [ObservableProperty]
-        ObservableCollection<Miniprojekt_Sparz.Data.Entry> _entries = [];
+        private ObservableCollection<Miniprojekt_Sparz.Data.Entry> _entries = 
+                                                                   new ObservableCollection<Miniprojekt_Sparz.Data.Entry>();
+        
 
         [ObservableProperty]
-        Miniprojekt_Sparz.Data.Entry _selectedEntry = null;
+        private Miniprojekt_Sparz.Data.Entry selectedEntry;
 
         // properties definieren
         [ObservableProperty]
@@ -35,8 +42,8 @@ namespace Miniprojekt_Sparz.ViewModels
         private DateTime? deadline;
 
         [ObservableProperty]
-        // [NotifyCanExecuteChangedFor(nameof(AddCommand))]
-        string _beschreibung = string.Empty;
+        [NotifyCanExecuteChangedFor(nameof(AddCommand))]
+        private string beschreibung = string.Empty;
 
 
 
@@ -84,10 +91,14 @@ namespace Miniprojekt_Sparz.ViewModels
             }
         }
 
-        // private bool CanAdd => this.Beschreibung.Length > 0;
-        [RelayCommand]
+        private bool CanAdd => this.Beschreibung.Length > 0;
+
+        
+        [RelayCommand(CanExecute =nameof(CanAdd))]
         void Add()
         {
+
+
             Miniprojekt_Sparz.Data.Entry entry = new(this.Name, this.Zielbetrag, this.Deadline ?? DateTime.Now);
 
             if (this.Beschreibung.Length > 0)
@@ -104,6 +115,8 @@ namespace Miniprojekt_Sparz.ViewModels
                 this.Deadline = null;
                 this.Beschreibung = string.Empty;
             }
+
+            
         }
 
 

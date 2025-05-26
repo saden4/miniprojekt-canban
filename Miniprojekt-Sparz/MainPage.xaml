@@ -1,8 +1,136 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:model="clr-namespace:Miniprojekt_Sparz.Data;assembly=Miniprojekt-Sparz.Data"
              x:Class="Miniprojekt_Sparz.MainPage">
 
     
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <toolkit:IsNullConverter x:Key="IsNullConverter" />
+            <toolkit:IsNotNullConverter x:Key="IsNotNullConverter" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    
+    <ContentPage.Behaviors>
+        <toolkit:EventToCommandBehavior
+      EventName="Appearing"
+      Command="{Binding LoadDataCommand}" />
+    </ContentPage.Behaviors>
+
+    <ScrollView>
+        <Grid ColumnDefinitions="2*,*" RowDefinitions="Auto">
+
+            
+            <VerticalStackLayout Grid.Column="0" Padding="10" Spacing="20">
+
+                <!-- 1) Sparziele auflisten -->
+                <Frame BorderColor="LightGray" Padding="5">
+                    <VerticalStackLayout>
+                        <Label Text="Deine Sparziele" FontAttributes="Bold" />
+                        <CollectionView
+              ItemsSource="{Binding Entries}"
+              SelectedItem="{Binding SelectedEntry}"
+              SelectionMode="Single"
+              HeightRequest="200">
+
+                            <CollectionView.EmptyView>
+                                <Label Text="Noch keine Ziele angelegt." />
+                            </CollectionView.EmptyView>
+
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate x:DataType="model:Entry">
+                                    <Grid ColumnDefinitions="2*,*" Padding="5">
+                                        <Label Text="{Binding Name}" />
+                                        <Label Text="{Binding Zielbetrag, StringFormat='{}{0:C}'}"
+                           Grid.Column="1"
+                           HorizontalTextAlignment="End" />
+                                    </Grid>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+
+                        </CollectionView>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- 2) Neues Sparziel anlegen -->
+                <Frame BorderColor="LightGray" Padding="10">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Neues Sparziel" FontAttributes="Bold" />
+
+                        <Entry
+              Placeholder="Name"
+              Text="{Binding Name}" />
+
+                        <Entry
+              Placeholder="Zielbetrag"
+              Keyboard="Numeric"
+              Text="{Binding Zielbetrag}" />
+
+                        <DatePicker
+              Date="{Binding Deadline}"
+              Format="dd.MM.yyyy" />
+
+                        <Editor
+              Placeholder="Beschreibung (optional)"
+              HeightRequest="60"
+              Text="{Binding Beschreibung}" />
+
+                        <Button
+              Text="Hinzufügen"
+              Command="{Binding AddCommand}" />
+                    </VerticalStackLayout>
+                </Frame>
+
+            </VerticalStackLayout>
+
+            <!-- Rechte Spalte: Details & Löschen -->
+            <Frame Grid.Column="1" BorderColor="LightGray" Padding="10">
+                <VerticalStackLayout Spacing="15">
+
+                    <!-- 3a) Hinweis, wenn nichts ausgewählt -->
+                    <Label
+            Text="Bitte ein Ziel auswählen."
+            IsVisible="{Binding SelectedEntry, Converter={StaticResource IsNullConverter}}"
+            FontAttributes="Italic"
+            HorizontalTextAlignment="Center" />
+
+                    <!-- 3b) Detailansicht -->
+                    <VerticalStackLayout
+            IsVisible="{Binding SelectedEntry, Converter={StaticResource IsNotNullConverter}}"
+            Spacing="10">
+
+                        <Label
+              Text="{Binding SelectedEntry.Name}"
+              FontSize="Large"
+              FontAttributes="Bold" />
+
+                        <Label
+              Text="{Binding SelectedEntry.Zielbetrag, StringFormat='Zielbetrag: {0:C}'}" />
+
+                        <Label
+              Text="{Binding SelectedEntry.Deadline, StringFormat='Deadline: {0:dd.MM.yyyy}'}" />
+
+                        <Label
+              Text="{Binding SelectedEntry.Beschreibung}"
+              LineBreakMode="WordWrap" />
+
+                        <Button
+              Text="Löschen"
+              Command="{Binding DeleteCommand}"
+              CommandParameter="{Binding SelectedEntry}"
+              BackgroundColor="#e74c3c"
+              TextColor="White" />
+                    </VerticalStackLayout>
+
+                </VerticalStackLayout>
+            </Frame>
+
+        </Grid>
+    </ScrollView>
 
 </ContentPage>
+
+

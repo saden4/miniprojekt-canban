@@ -31,5 +31,10 @@ namespace Miniprojekt_Sparz.Data
             this.Zielbetrag = zielbetrag;
             this.Deadline = deadline;
         }
+
+        public Entry()
+        {
+
+        }
     }
 }
