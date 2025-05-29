@@ -30,6 +30,7 @@
                 <Frame BorderColor="LightGray" Padding="5">
                     <VerticalStackLayout>
                         <Label Text="Deine Sparziele" FontAttributes="Bold" />
+                        <!-- infos -->
                         <CollectionView
               ItemsSource="{Binding Entries}"
               SelectedItem="{Binding SelectedEntry}"

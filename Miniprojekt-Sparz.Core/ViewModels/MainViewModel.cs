@@ -142,6 +142,9 @@ namespace Miniprojekt_Sparz.ViewModels
         [NotifyCanExecuteChangedFor(nameof(DepositCommand))]
         private decimal _neuerBetrag;
 
+
+
+
         partial void OnSelectedEntryChanged(Data.Entry? oldValue, Data.Entry newValue)
         {
             LoadDetailData();
