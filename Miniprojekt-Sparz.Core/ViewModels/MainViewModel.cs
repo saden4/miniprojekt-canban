@@ -1,5 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Miniprojekt_Sparz.Data;
 using Miniprojekt_Sparz.Data.Services;
 using System;
 using System.Collections.Generic;
@@ -19,7 +20,7 @@ namespace Miniprojekt_Sparz.ViewModels
 
         public MainViewModel(IRepository repository)
         {
-            _repository = repository;       
+            _repository = repository;  
         }
 
 
@@ -45,6 +46,8 @@ namespace Miniprojekt_Sparz.ViewModels
         [NotifyCanExecuteChangedFor(nameof(AddCommand))]
         private string beschreibung = string.Empty;
 
+
+  
 
 
         [RelayCommand]
@@ -118,6 +121,90 @@ namespace Miniprojekt_Sparz.ViewModels
 
             
         }
+
+        // Einzahlungen 
+
+        
+        [ObservableProperty]
+        private ObservableCollection<Einzahlung> _einzahlungen
+            = new ObservableCollection<Einzahlung>();
+
+        
+        [ObservableProperty]
+        private decimal _restBetrag;
+
+        
+        [ObservableProperty]
+        private double _fortschritt;
+
+        
+        [ObservableProperty]
+        [NotifyCanExecuteChangedFor(nameof(DepositCommand))]
+        private decimal _neuerBetrag;
+
+        partial void OnSelectedEntryChanged(Data.Entry? oldValue, Data.Entry newValue)
+        {
+            LoadDetailData();
+        }
+
+        [RelayCommand]
+        public void LoadDetailData()
+        {
+            if (SelectedEntry == null) return;
+
+            Einzahlungen.Clear();
+            var list = _repository.GetEinzahlungen(SelectedEntry.ID);
+            foreach (var d in list)
+            Einzahlungen.Add(d);
+
+            var summe = _repository.GetSumme(SelectedEntry.ID);
+            RestBetrag = SelectedEntry.Zielbetrag - summe;
+            Fortschritt = (double)summe / (double)SelectedEntry.Zielbetrag; 
+        }
+
+        private bool CanDeposit()
+        {
+            if (SelectedEntry == null)
+                return false;
+
+            if (NeuerBetrag <= 0m)
+                return false;
+
+            if (NeuerBetrag > RestBetrag)
+                return false;
+
+            return true;
+        }
+
+        [RelayCommand(CanExecute = nameof(CanDeposit))]
+        public void Deposit()
+        {
+            var d = new Einzahlung
+            {
+                EntryId = SelectedEntry.ID,
+                Betrag = NeuerBetrag,
+                Datum = DateTime.Now
+            };
+
+            if (_repository.AddEinzahlung(d))
+            {
+                Einzahlungen.Insert(0, d);
+                NeuerBetrag = 0m;
+                LoadDetailData();
+            }
+            else
+            {                 
+                Debug.WriteLine("Einzahlung konnte nicht hinzugefügt werden.");
+            }
+        }
+
+
+
+
+
+
+
+
 
 
 

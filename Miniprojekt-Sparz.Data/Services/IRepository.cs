@@ -18,5 +18,10 @@ namespace Miniprojekt_Sparz.Data.Services
         Entry? Find(string id);
 
         List<Entry> GetAll();
+
+        bool AddEinzahlung(Einzahlung d);
+        List<Einzahlung> GetEinzahlungen(string entryId);
+        decimal GetSumme(string entryId);
+
     }
 }

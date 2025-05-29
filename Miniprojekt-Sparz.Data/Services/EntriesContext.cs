@@ -11,6 +11,7 @@ namespace Miniprojekt_Sparz.Data.Services
     public class EntriesContext : DbContext
     {
         public DbSet<Entry> Entries { get; set; }
+        public DbSet<Einzahlung> Einzahlungen { get; set; }
 
         private string _path = string.Empty;
 

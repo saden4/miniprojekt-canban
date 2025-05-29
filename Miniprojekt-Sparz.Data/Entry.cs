@@ -15,6 +15,10 @@ namespace Miniprojekt_Sparz.Data
         public DateTime? Deadline { get; set; }
         public string Beschreibung { get; set; } = string.Empty;
 
+        public List<Einzahlung> Einzahlungen { get; set; } = new();
+
+
+
 
         public Entry(string name, decimal zielbetrag, DateTime deadline, string id)
         {

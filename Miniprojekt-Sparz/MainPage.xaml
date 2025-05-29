@@ -117,6 +117,42 @@
               Text="{Binding SelectedEntry.Beschreibung}"
               LineBreakMode="WordWrap" />
 
+                        <Label 
+              Text="{Binding RestBetrag, StringFormat='Restbetrag: {0:C}'}"
+              FontAttributes="Bold" />
+
+                        <ProgressBar 
+              Progress="{Binding Fortschritt}" 
+              HeightRequest="20" />
+
+                        <!-- Einzahlungen  -->
+                        <CollectionView 
+              ItemsSource="{Binding Einzahlungen}" 
+              HeightRequest="100">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <HorizontalStackLayout Padding="5">
+                                        <Label 
+                      Text="{Binding Datum, StringFormat='{0:dd.MM.yyyy}'}" 
+                      WidthRequest="80" />
+                                        <Label 
+                      Text="{Binding Betrag, StringFormat='{0:C}'}" />
+                                    </HorizontalStackLayout>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+
+                        <!-- Eingabe für neue Einzahlung -->
+                        <HorizontalStackLayout Spacing="10" Padding="5">
+                            <Entry
+                Placeholder="Betrag einzahlen"
+                Keyboard="Numeric"
+                Text="{Binding NeuerBetrag}" />
+                            <Button
+                Text="Einzahlen"
+                Command="{Binding DepositCommand}" />
+                        </HorizontalStackLayout>
+
                         <Button
               Text="Löschen"
               Command="{Binding DeleteCommand}"

@@ -30,7 +30,7 @@ namespace Miniprojekt_Sparz
             System.Diagnostics.Debug.WriteLine(path);
 
             builder.Services.AddSingleton<IRepository>(new SqLiteRepository(fullpath));
-
+            
 #if DEBUG
             builder.Logging.AddDebug();
            
