@@ -2,6 +2,11 @@
 using Miniprojekt_Sparz.ViewModels;
 using CommunityToolkit.Maui;
 using Miniprojekt_Sparz.Data.Services;
+using Syncfusion.Maui.Core.Hosting;
+using Syncfusion.Maui.Core;
+using Syncfusion.Maui.Scheduler;
+using Miniprojekt_Sparz.Core.ViewModels;
+using Miniprojekt_Sparz.Pages;
 
 namespace Miniprojekt_Sparz
 {
@@ -13,6 +18,8 @@ namespace Miniprojekt_Sparz
             builder
                 .UseMauiApp<App>()
                 .UseMauiCommunityToolkit()
+                .ConfigureSyncfusionCore()
+                
                 .ConfigureFonts(fonts =>
                 {
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
@@ -22,6 +29,9 @@ namespace Miniprojekt_Sparz
             builder.Services.AddSingleton<MainViewModel>();
             builder.Services.AddSingleton<MainPage>();
 
+            builder.Services.AddSingleton<ReportViewModel>();
+            builder.Services.AddSingleton<ReportPage>();
+
             string path = FileSystem.AppDataDirectory;
             string filename = "data.sqlite";
 
@@ -30,6 +40,8 @@ namespace Miniprojekt_Sparz
             System.Diagnostics.Debug.WriteLine(path);
 
             builder.Services.AddSingleton<IRepository>(new SqLiteRepository(fullpath));
+
+            
             
 #if DEBUG
             builder.Logging.AddDebug();

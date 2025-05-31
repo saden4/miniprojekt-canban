@@ -151,7 +151,7 @@ namespace Miniprojekt_Sparz.ViewModels
         }
 
         [RelayCommand]
-        public void LoadDetailData()
+        public void LoadDetailData() 
         {
             if (SelectedEntry == null) return;
 

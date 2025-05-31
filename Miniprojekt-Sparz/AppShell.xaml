@@ -4,12 +4,22 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:local="clr-namespace:Miniprojekt_Sparz"
-    Shell.FlyoutBehavior="Flyout"
+    xmlns:pages="clr-namespace:Miniprojekt_Sparz.Pages"
+    Shell.FlyoutBehavior="Disabled"
     Title="Miniprojekt_Sparz">
 
-    <ShellContent
-        Title="Home"
+    <TabBar>
+        <Tab Title="MainPage">
+            <ShellContent
         ContentTemplate="{DataTemplate local:MainPage}"
         Route="MainPage" />
+        </Tab>
+
+        <Tab Title="Report">
+            <ShellContent
+        ContentTemplate="{DataTemplate pages:ReportPage}"
+        Route="ReportPage" />
+        </Tab>
+    </TabBar>
 
 </Shell>
