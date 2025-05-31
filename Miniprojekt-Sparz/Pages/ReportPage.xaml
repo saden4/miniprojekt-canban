@@ -18,7 +18,7 @@
 
                 <scheduler:SfScheduler.MonthView>
                     <scheduler:SchedulerMonthView
-                AppointmentDisplayMode="Indicator"/>
+                AppointmentDisplayMode="Text"/>
                 </scheduler:SfScheduler.MonthView>
 
 

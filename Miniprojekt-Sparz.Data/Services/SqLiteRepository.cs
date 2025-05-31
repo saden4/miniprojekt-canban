@@ -98,6 +98,23 @@ namespace Miniprojekt_Sparz.Data.Services
             }
         }
 
+        public List<Entry> GetAllWithEinzahlungen()
+        {
+            try
+            {
+                using var context = new EntriesContext(_path);
+
+                return context.Entries
+                              .Include(e => e.Einzahlungen)
+                              .ToList();
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine(ex.Message);
+                return new List<Entry>();
+            }
+        }
+
         public bool Save()
         {
             return true;
@@ -186,6 +203,6 @@ namespace Miniprojekt_Sparz.Data.Services
             }
         }
 
-
+        
     }
 }

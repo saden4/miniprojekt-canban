@@ -25,12 +25,12 @@ namespace Miniprojekt_Sparz.ViewModels
 
 
         [ObservableProperty]
-        private ObservableCollection<Miniprojekt_Sparz.Data.Entry> _entries = 
-                                                                   new ObservableCollection<Miniprojekt_Sparz.Data.Entry>();
+        private ObservableCollection<Data.Entry> _entries = 
+                                                                   new ObservableCollection<Data.Entry>();
         
 
         [ObservableProperty]
-        private Miniprojekt_Sparz.Data.Entry selectedEntry;
+        private Data.Entry selectedEntry;
 
         // properties definieren
         [ObservableProperty]
@@ -68,9 +68,9 @@ namespace Miniprojekt_Sparz.ViewModels
         }
 
         [RelayCommand]
-        void Delete(Miniprojekt_Sparz.Data.Entry entry)
+        void Delete(Data.Entry entry)
         {
-            Miniprojekt_Sparz.Data.Entry entryToDelete = _repository.Find(entry.ID);
+            Data.Entry entryToDelete = _repository.Find(entry.ID);
             if (entryToDelete != null)
             {
                 var deleteResult = _repository.Delete(entryToDelete);
@@ -102,7 +102,7 @@ namespace Miniprojekt_Sparz.ViewModels
         {
 
 
-            Miniprojekt_Sparz.Data.Entry entry = new(this.Name, this.Zielbetrag, this.Deadline ?? DateTime.Now);
+            Data.Entry entry = new(this.Name, this.Zielbetrag, this.Deadline ?? DateTime.Now);
 
             if (this.Beschreibung.Length > 0)
             {

@@ -23,5 +23,7 @@ namespace Miniprojekt_Sparz.Data.Services
         List<Einzahlung> GetEinzahlungen(string entryId);
         decimal GetSumme(string entryId);
 
+        List<Entry> GetAllWithEinzahlungen();
+
     }
 }

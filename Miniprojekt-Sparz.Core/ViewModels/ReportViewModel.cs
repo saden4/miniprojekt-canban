@@ -1,11 +1,13 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using Miniprojekt_Sparz.Data.Services;
+using Miniprojekt_Sparz.Data.Models;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Diagnostics;
 
 namespace Miniprojekt_Sparz.Core.ViewModels
 {
@@ -25,7 +27,8 @@ namespace Miniprojekt_Sparz.Core.ViewModels
 
         private void LoadDeadlines()
         {
-            var allEntries = _repository.GetAll();
+            var allEntries = _repository.GetAllWithEinzahlungen();
+           
             int counter = 1;
             foreach (var entry in allEntries)
             {

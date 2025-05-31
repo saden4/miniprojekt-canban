@@ -22,18 +22,18 @@ namespace Miniprojekt_Sparz.Data
 
         public Entry(string name, decimal zielbetrag, DateTime deadline, string id)
         {
-            this.Name = name;
-            this.Zielbetrag = zielbetrag;
-            this.Deadline = deadline;
-            this.ID = id;
+            Name = name;
+            Zielbetrag = zielbetrag;
+            Deadline = deadline;
+            ID = id;
         }
 
         public Entry(string name, decimal zielbetrag, DateTime deadline)
         {
-            this.ID = Guid.NewGuid().ToString();
-            this.Name = name;
-            this.Zielbetrag = zielbetrag;
-            this.Deadline = deadline;
+            ID = Guid.NewGuid().ToString();
+            Name = name;
+            Zielbetrag = zielbetrag;
+            Deadline = deadline;
         }
 
         public Entry()
