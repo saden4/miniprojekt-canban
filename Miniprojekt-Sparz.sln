@@ -9,7 +9,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Miniprojekt-Sparz.Data", "M
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Miniprojekt-Sparz.Core", "Miniprojekt-Sparz.Core\Miniprojekt-Sparz.Core.csproj", "{0146BAD9-6E78-4C6C-A502-DDD616ECC068}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Miniprojekt-Sparz.Tests", "Miniprojekt-Sparz.Tests\Miniprojekt-Sparz.Tests.csproj", "{44BB7514-9891-43F8-8D79-1641A9F487F5}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TestProject1", "TestProject1\TestProject1.csproj", "{9F71E81D-BF65-44D9-92FC-06A84DAEF23C}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -29,10 +29,10 @@ Global
 		{0146BAD9-6E78-4C6C-A502-DDD616ECC068}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{0146BAD9-6E78-4C6C-A502-DDD616ECC068}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{0146BAD9-6E78-4C6C-A502-DDD616ECC068}.Release|Any CPU.Build.0 = Release|Any CPU
-		{44BB7514-9891-43F8-8D79-1641A9F487F5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{44BB7514-9891-43F8-8D79-1641A9F487F5}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{44BB7514-9891-43F8-8D79-1641A9F487F5}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{44BB7514-9891-43F8-8D79-1641A9F487F5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9F71E81D-BF65-44D9-92FC-06A84DAEF23C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9F71E81D-BF65-44D9-92FC-06A84DAEF23C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9F71E81D-BF65-44D9-92FC-06A84DAEF23C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9F71E81D-BF65-44D9-92FC-06A84DAEF23C}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

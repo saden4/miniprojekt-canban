@@ -1,4 +1,9 @@
-﻿namespace Miniprojekt_Sparz.Tests
+﻿using Miniprojekt_Sparz.Core.ViewModels;
+using Miniprojekt_Sparz.Data;
+using Miniprojekt_Sparz.ViewModels;
+
+
+namespace Miniprojekt_Sparz.Tests
 {
     public class Tests
     {
@@ -8,14 +13,9 @@
         }
 
         [Test]
-        public void TestViewModel()
+        public void Test1()
         {
-            // arrange
-            
-
-            // act
-
-            // assert
+            Assert.Pass();
         }
     }
 }
